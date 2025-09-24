@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange E-Commerce Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🛒 Orange Store</h1>
+            <div class="cart-toggle" id="cartToggle">
+                <span class="cart-icon">🛍️</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="products-section">
+                <h2>Our Products</h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically inserted here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart" id="emptyCart">
+                    <p>Your cart is empty</p>
+                    <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">Add some products to get started!</p>
+                </div>
+            </div>
+            <div class="coupon-section">
+                <h4>Apply Coupon</h4>
+                <div class="coupon-input-group">
+                    <input type="text" id="couponInput" placeholder="Enter coupon code" class="form-control">
+                    <button id="applyCoupon" class="btn btn--primary">Apply</button>
+                </div>
+                <div class="applied-coupon" id="appliedCoupon" style="display: none;">
+                    <span class="coupon-info"></span>
+                    <button id="removeCoupon" class="btn btn--sm">Remove</button>
+                </div>
+                <div style="margin-top: var(--space-12); font-size: var(--font-size-xs); color: var(--color-text-secondary);">
+                    <strong class="product-description">Available Coupons:</strong><br>
+                    <p class="product-description">• SAVE10 (10% off)<br> • WELCOME20 ($20 off $100+)<br>
+                    • STUDENT15 (15% off)<br> • NEWUSER (25% off)</p>
+                </div>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                    <span>Discount:</span>
+                    <span id="discount">-$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+                <button class="btn btn--primary btn--full-width checkout-btn">
+                    🛒 Checkout Now
+                </button>
+                <button class="btn btn--outline btn--full-width" id="clearCart">
+                    🗑️ Clear Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Test Results Section -->
+    <section class="test-section">
+        <div class="container">
+            <div class="test-header">
+                <h2>🧪 Unit Test Results</h2>
+                <div>
+                    <button id="runTests" class="btn btn--primary">Run Tests</button>
+                    <button id="toggleTests" class="btn btn--outline">Toggle Tests</button>
+                </div>
+            </div>
+            <div class="test-results" id="testResults">
+                <div class="test-case">
+                    <div class="test-info">
+                        <div class="test-name">Tests Not Run</div>
+                        <div class="test-description">Click "Run Tests" to execute the test suite</div>
+                    </div>
+                    <div class="test-status">
+                        <span class="test-result pending">Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
